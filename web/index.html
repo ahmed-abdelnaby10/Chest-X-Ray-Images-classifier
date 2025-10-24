@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Chest X-ray Inference</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Welcome <span class="wave">👋</span></h1>
+        <p>Upload chest X-rays and run inference with your FastAPI models. Choose a model, then pick <b>Single</b> or
+          <b>Batch</b> below.</p>
+      </div>
+
+      <div class="model-select">
+        <label for="modelSelect">Model</label>
+        <select id="modelSelect" class="select"></select>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tabs">
+      <button id="tabSingle" class="tab active" type="button">Single</button>
+      <button id="tabBatch" class="tab" type="button">Batch</button>
+    </nav>
+
+    <!-- Single Panel -->
+    <section id="panelSingle" class="panel">
+      <div class="grid">
+        <!-- Upload -->
+        <section class="card">
+          <h2>1) Upload Image</h2>
+
+          <div id="dropSingle" class="dropzone" tabindex="0">
+            <div class="dz-inner">
+              <div class="dz-icon">📷</div>
+              <div>
+                <b>Click to select</b> or drop an image here
+                <div class="hint">PNG, JPG, JPEG (max ~10MB)</div>
+              </div>
+            </div>
+            <input id="fileSingle" type="file" accept="image/*" hidden />
+          </div>
+
+          <div id="previewSingle" class="preview-list"></div>
+
+          <div class="actions">
+            <button id="btnClearSingle" class="btn ghost" type="button">Clear</button>
+            <button id="btnPredictSingle" class="btn primary" type="button" disabled>Predict</button>
+          </div>
+
+          <div id="statusSingle" class="status"></div>
+        </section>
+
+        <!-- Results -->
+        <section class="card">
+          <h2>2) Results</h2>
+          <div id="resSingleWrap" class="results-wrap hidden">
+            <div class="results-meta">
+              <span id="resSingleModel" class="badge">model: —</span>
+            </div>
+            <div class="result-callout">
+              <div class="result-label" id="resSingleLabel">—</div>
+              <div class="result-prob" id="resSingleProb">—</div>
+            </div>
+          </div>
+
+          <div id="errSingle" class="error hidden"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Batch Panel -->
+    <section id="panelBatch" class="panel hidden">
+      <div class="grid">
+        <!-- Upload -->
+        <section class="card">
+          <h2>1) Upload Images</h2>
+
+          <div id="dropBatch" class="dropzone" tabindex="0">
+            <div class="dz-inner">
+              <div class="dz-icon">📷</div>
+              <div>
+                <b>Click to select</b> or drop images here
+                <div class="hint">PNG, JPG, JPEG (max ~10MB each)</div>
+              </div>
+            </div>
+            <input id="fileBatch" type="file" accept="image/*" multiple hidden />
+          </div>
+
+          <div id="previewBatch" class="preview-list"></div>
+
+          <div class="actions">
+            <button id="btnClearBatch" class="btn ghost" type="button">Clear</button>
+            <button id="btnPredictBatch" class="btn primary" type="button" disabled>Predict</button>
+          </div>
+
+          <div id="statusBatch" class="status"></div>
+        </section>
+
+        <!-- Results -->
+        <section class="card">
+          <h2>2) Results</h2>
+          <div id="resBatchWrap" class="results-wrap hidden">
+            <div class="results-meta">
+              <span id="resBatchModel" class="badge">model: —</span>
+              <span id="resBatchCount" class="badge">count: —</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>File</th>
+                    <th>Prediction</th>
+                    <th>Confidence</th>
+                  </tr>
+                </thead>
+                <tbody id="resBatchBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="errBatch" class="error hidden"></div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Built for your FastAPI backend — light theme, rounded buttons, tidy layout ✨
+    </footer>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
